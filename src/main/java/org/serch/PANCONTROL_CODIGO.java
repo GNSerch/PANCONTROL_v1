@@ -1,5 +1,6 @@
 package org.serch;
 import java.util.Scanner;
+//CORREO: "gmail"; CONTRASEÑA: "pan123"
 public class PANCONTROL_CODIGO {
     static Scanner scan = new Scanner(System.in);
     final static int capacidadMax = 1000;
@@ -30,13 +31,13 @@ public class PANCONTROL_CODIGO {
                         numero = scan.nextDouble();
                         scan.nextLine();
                     } else {
-                        System.out.println("Error: Debe ingresar un número entero.");
+                        System.out.println("Error: Debe ingresar un número válido.");
                         scan.nextLine();
                     }
                 }
                 return numero;
             } else {
-                System.out.println("Error: Debe ingresar un número entero.");
+                System.out.println("Error: Debe ingresar un número válido.");
                 scan.nextLine();
             }
         }
@@ -61,7 +62,7 @@ public class PANCONTROL_CODIGO {
     }
     private static void menu_inicio() {
         System.out.println("========================================");
-        System.out.println("   PANCONTROL - PANADERÍA DON NICO   ");
+        System.out.println("     PANCONTROL - PANADERÍA DON NICO    ");
         System.out.println("========================================");
         System.out.println("(1. Iniciar Sesión)");
         System.out.println("(2. Registrarse)");
@@ -214,8 +215,13 @@ public class PANCONTROL_CODIGO {
         } while (opcion == 1);
     }
     private static void visualizar_Inventario() {
+        if (totalProductos == 0) {
+            System.out.println("No hay productos registrados.");
+            return;
+        }
+        System.out.println("PRODUCTO        PRECIO $");
         for (int i = 0; i < totalProductos; i++) {
-            for (int j = 0; j < 2; j++) { System.out.print(Productos[i][j] + "  "); }
+            for (int j = 0; j < 2; j++) { System.out.print(Productos[i][j] + "          "); }
             System.out.println(" ");
         }
     }
@@ -260,6 +266,7 @@ public class PANCONTROL_CODIGO {
         } while (opcionb != 2);
     }
     private static void registrar_Ingresos () {
+        System.out.println(" ---- REGISTRO DE INGRESOS ---- ");
         if (Productos[0][0] == null) {
             System.out.println("No hay productos registrados.");
             return;
@@ -352,9 +359,14 @@ public class PANCONTROL_CODIGO {
             while (opcion != 1 && opcion != 2) {opcion = (int)leerNumero("Error: Opción inválida. Inténtelo de nuevo: ");}
         } while (opcion == 1);
     }
-    public static void visualizar_Presupuesto() {
+    private static void visualizar_Presupuesto() {
+        if (totalInsumos == 0) {
+            System.out.println("No hay insumos registrados.");
+            return;
+        }
+        System.out.println("INSUMO      PRECIO      PRESUPUESTO");
         for (int i = 0; i < totalInsumos; i++) {
-            for (int j = 0; j < 3; j++) { System.out.print(Presupuestos[i][j] + "  "); }
+            for (int j = 0; j < 3; j++) { System.out.print(Presupuestos[i][j] + "           "); }
             System.out.println(" ");
         }
     }
@@ -403,6 +415,7 @@ public class PANCONTROL_CODIGO {
         } while (opcionb != 2);
     }
     private static void registrar_Gastos() {
+        System.out.println(" ---- REGISTRO DE GASTOS ---- ");
         if (Presupuestos[0][0] == null) {
             System.out.println("No hay presupuestos registrados");
             return;
@@ -444,7 +457,7 @@ public class PANCONTROL_CODIGO {
                         }
                     }
                     presupuestoInsumo -= compra;
-                    Presupuestos[i][2] = Double.toString(Double.parseDouble(Presupuestos[i][2]) - compra);
+                    Presupuestos[i][2] = Double.toString(presupuestoInsumo);
                     presupuestoAsignado -= compra;
                     gastosInsumo[i] = gastosInsumo[i] + compra;
                     totalGastos = totalGastos + compra;
@@ -463,7 +476,7 @@ public class PANCONTROL_CODIGO {
     private static void reportes_Financieros() {
         int opcion = 0;
         do {
-            System.out.println(" --- REPORTES FINANCIEROS --- ");
+            System.out.println(" ----- REPORTES FINANCIEROS ----- ");
             System.out.println("1. Resumen general.");
             System.out.println("2. Ranking de productos por ingresos.");
             System.out.println("3. Ranking de insumos por gasto.");
